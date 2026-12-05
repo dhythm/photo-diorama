@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>Photo Diorama — 写真が立体になる</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.3"/><path d="m4 18 6-6 3 3 3-4 5 6"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h4m6 0h8M3 17h10m6 0h2"/><circle cx="10" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="rotate" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+  </defs></svg>
+  <header><div class="wrap brandbar"><div class="brand"><span class="logo"><svg><use href="#layers"/></svg></span><h1>Photo Diorama<span class="brand-sub"> — 写真が立体になる</span></h1></div><span class="local"><i></i> ローカル処理</span></div></header>
+  <main class="wrap">
+    <div class="intro"><span class="eyebrow"><b></b> 写真 × 深度推定</span><h2>ジオラマスタジオ</h2><p>一枚の写真に、奥行きを。AI がつくる立体風景を、好きな角度から眺めてみましょう。</p></div>
+    <div class="workspace">
+      <section class="card viewer"><div class="panel-head"><h3><svg><use href="#cube"/></svg>ジオラマビューア</h3><span class="badge" id="device">デバイス準備中</span></div>
+        <div id="stage"><img id="preview" src="./samples/fuji.webp" alt="富士山と桜のプレビュー"><div class="scene-id"><i></i><span id="scene">風景 01</span></div><div class="caption"><span class="caption-line"></span><span id="name">富士山と桜</span></div></div>
+        <div class="status-box"><div id="status" role="status">写真を準備しています…</div><progress id="progress" aria-label="モデル読み込みの進捗"></progress><div id="error" role="alert" hidden><span></span> <button id="retry" type="button">再試行</button></div></div>
+        <div class="hints"><span><svg><use href="#rotate"/></svg>ドラッグで回転</span><span><svg><use href="#zoom"/></svg>ホイール・ピンチでズーム</span></div>
+      </section>
+      <aside><section class="card control"><h3><svg><use href="#photo"/></svg>写真を選ぶ</h3>
+        <label class="drop" id="drop"><input id="file" type="file" accept="image/*"><span class="upload-icon"><svg><use href="#upload"/></svg></span><strong>画像ファイルを選択</strong><small>または、ここにドラッグ＆ドロップ</small></label>
+        <h4>サンプルから試す</h4><div class="samples">
+          <button data-sample="fuji" aria-pressed="true"><img src="./samples/fuji.webp" alt=""><span>富士山と桜</span></button>
+          <button data-sample="valley" aria-pressed="false"><img src="./samples/valley.webp" alt=""><span>森の渓谷</span></button>
+          <button data-sample="coast" aria-pressed="false"><img src="./samples/coast.webp" alt=""><span>夕日の灯台</span></button>
+        </div></section>
+        <section class="card control"><h3><svg><use href="#sliders"/></svg>表示設定</h3><div class="range-label"><label for="strength">奥行きの強さ</label><output id="value" for="strength">1.0</output></div><input type="range" id="strength" min="0" max="2" step="0.05" value="1"><div class="scale"><span>平面</span><span>立体</span></div></section>
+      </aside>
+    </div>
+    <section class="privacy"><svg><use href="#shield"/></svg><div><h3>プライバシーについて</h3><p>写真はあなたのブラウザの中だけで処理され、外部サーバーへ送信されることはありません。<br>アプリの読み込み後、AI 処理に必要な通信はモデルファイルなどのダウンロードのみです。</p></div></section>
+  </main>
+  <footer class="wrap"><strong>Photo Diorama</strong><span>使用技術：Transformers.js / Depth Anything V2 / Three.js</span></footer>
+  <noscript>このアプリを使用するには JavaScript を有効にしてください。</noscript>
+  <script type="module" src="./js/app.js"></script>
+</body></html>
